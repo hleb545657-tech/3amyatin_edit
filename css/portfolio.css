@@ -1,0 +1,109 @@
+/* ==========================================================================
+   1. СТИЛИЗАЦИЯ КНОПОК ФИЛЬТРА И СЕКЦИИ
+   ========================================================================== */
+.portfolio-section {
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    
+    /* Анимация появления */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.portfolio-section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.section-title {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 50px;
+}
+
+.portfolio-header {
+    margin-bottom: 20px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+/* Базовый стиль кнопок */
+.filter-btn {
+    background-color: #0a0a0a;
+    color: #888888;
+    border: 1px solid #1a1a1a;
+    padding: 10px 28px;
+    border-radius: 8px;
+    font-family: sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Ховер-эффект */
+.filter-btn:hover {
+    color: #ffffff;
+    border-color: #333333;
+    background-color: #111111;
+}
+
+/* Активная кнопка */
+.filter-btn.active {
+    color: #ff0000;
+    border-color: #ff0000;
+    background-color: rgba(255, 0, 0, 0.05);
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   2. СЕТКА ПОРТФОЛИО
+   ========================================================================== */
+
+/* 1. Ограничиваем размер карточек в сетке */
+.portfolio-grid {
+    display: grid;
+    /* Установили фиксированную максимальную ширину карточки 350px */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 350px)); 
+    gap: 30px;
+    margin-top: 30px;
+    width: 100%;
+    justify-content: start; /* Карточки будут прижаты к левому краю */
+}
+
+/* 2. Анимация появления */
+.portfolio-item {
+    display: none !important;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    background-color: #050505;
+    border: 1px solid #1a1a1a;
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.portfolio-item.is-visible {
+    display: flex !important;
+    flex-direction: column;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.portfolio-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}

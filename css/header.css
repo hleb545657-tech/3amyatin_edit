@@ -1,0 +1,63 @@
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    margin-left: 40px;
+}
+
+.logo-img {
+    width: 50px;
+    height: auto;
+    transition: transform 0.3s ease;
+    animation: fadeIn 1.5s ease-in forwards;
+}
+
+.logo-img:hover {
+    transform: scale(1.05);
+}
+
+/* Определение анимации появления */
+@keyframes fadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.hero-nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.hero-nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.hero-nav a:hover {
+    color: var(--accent);
+}
+
+.lang-switch {
+    font-size: 0.85rem;
+    color: var(--secondary);
+    margin-left: 20px;
+}

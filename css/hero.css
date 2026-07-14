@@ -1,0 +1,111 @@
+/* Родительский контейнер становится "центровщиком" */
+.hero {
+    position: relative;
+    height: 100vh; /* Занимает всю высоту видимой области */
+    display: flex;
+    align-items: center; /* Центрирует всё внутри по вертикали */
+    padding-top: 0; /* Убираем жесткий отступ сверху */
+    padding-bottom: 0;
+}
+
+/* Фиксируем блок текста, чтобы он не прыгал */
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 600px;
+    margin-left: 10%; /* Прижимаем к левому краю */
+    margin-right: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+}
+
+/* Логотип остается абсолютным */
+.hero-bg-logo {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    width: 35%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.bg-logo-png {
+    width: 100%;
+    height: auto;
+    opacity: 0.08;
+    animation: fadeInScale 2s ease-out forwards;
+}
+
+/* Анимация появления */
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    100% {
+        opacity: 0.08; /* Твое значение прозрачности */
+        transform: scale(1);
+    }
+}
+
+.hero-title {
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    line-height: 1.1;
+    font-weight: 900;
+    margin-bottom: 24px;
+}
+
+.hero-subtitle {
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.hero-description {
+    max-width: 480px;
+    color: var(--secondary);
+    line-height: 1.8;
+    font-size: 1.1rem;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 30px;
+    margin-bottom: 0;
+}
+
+.hero-buttons a {
+    text-decoration: none;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: var(--text);
+    padding: 15px 30px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+.btn-primary:hover {
+    filter: brightness(1.2);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid #ff0000;
+    padding: 15px 30px;
+    border-radius: 8px;
+    color: #ffffff;
+    transition: 0.3s;
+}
+.btn-outline:hover {
+    background: rgba(255, 0, 0, 0.1);
+}
